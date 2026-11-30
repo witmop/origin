@@ -66,8 +66,8 @@ import pandas as pd
 
 # Оператор JOIN
 
-with sq.connect("saper.db") as con:
-    cur = con.cursor()
+# with sq.connect("saper.db") as con:
+#     cur = con.cursor()
     # cur.execute("CREATE TABLE IF NOT EXISTS games (user_id INTEGER, score INTEGER, time INTEGER)")
     # cur.execute("INSERT INTO games (user_id,score,time) VALUES(1,200,10000)")
     # cur.execute("INSERT INTO games (user_id,score,time) VALUES(1,300,11000)")
@@ -78,12 +78,16 @@ with sq.connect("saper.db") as con:
     # result = cur.fetchall()
     # for el in result:
     #     print(el)
-    cur.execute("SELECT name,sex,games.score FROM games LEFT JOIN users ON games.user_id = users.user_id")  #можно делать RIGHT/LEFT JOIN (по умолчанию INNER JOIN)
+    # cur.execute("SELECT name,sex,games.score FROM games LEFT JOIN users ON games.user_id = users.user_id")  #можно делать RIGHT/LEFT JOIN (по умолчанию INNER JOIN)
     # result = cur.fetchall()
     # for el in result:
     #     print(el)       #Получаем какие игры сыграл какой игрок и сколько очков набрал за 1 игру
 
-    cur.execute("SELECT name,sex, sum(games.score) as score FROM games JOIN users ON games.user_id = users.user_id GROUP BY user_id ORDER BY score DESC")
-    result = cur.fetchall()
-    for el in result:
-        print(el)
+    # cur.execute("SELECT name,sex, sum(games.score) as score FROM games JOIN users ON games.user_id = users.user_id GROUP BY user_id ORDER BY score DESC")
+    # result = cur.fetchall()
+    # for el in result:
+    #     print(el)
+
+#Оператор UNION
+
+# cur.execute("SELECT score, `from` -обратные кавычки, так как это значение в табл" FROM tab1 UNION SELECT val,type FROM tab2) - UNION служит для объединение запросов (остаются только уникальные записи)

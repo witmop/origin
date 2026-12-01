@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'homepage.apps.HomepageConfig',
+    'character_info.apps.CharacterInfoConfig',
 ]
 
 MIDDLEWARE = [

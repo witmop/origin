@@ -91,3 +91,30 @@ import pandas as pd
 #Оператор UNION
 
 # cur.execute("SELECT score, `from` -обратные кавычки, так как это значение в табл" FROM tab1 UNION SELECT val,type FROM tab2) - UNION служит для объединение запросов (остаются только уникальные записи)
+
+
+# Вложенные запросы
+
+with sq.connect("saper.db") as con:
+    cur = con.cursor()    
+    cur.execute("CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY,name TEXT,sex INTEGER, old INTEGER)")
+#    cur.execute("INSERT INTO students VALUES(1,'Коля',1,17)")
+#    cur.execute("INSERT INTO students VALUES(2,'Маша',2,18)")
+ #   cur.execute("INSERT INTO students VALUES(3,'Вася',1,19)")
+  #  cur.execute("INSERT INTO students VALUES(4,'Даша',2,17)")
+    cur.execute("CREATE TABLE IF NOT EXISTS marks(id INTEGER , subject TEXT, mark INTEGER)")
+   # cur.execute("INSERT INTO marks VALUES(1,'Си',4)")
+    #cur.execute("INSERT INTO marks VALUES(1,'Физика',3)")
+    #cur.execute("INSERT INTO marks VALUES(2,'Физра',4)")
+    #cur.execute("INSERT INTO marks VALUES(2,'Химия',5)")
+    #cur.execute("INSERT INTO marks VALUES(3,'Си',2)")
+    #cur.execute("INSERT INTO marks VALUES(3,'Вышка',5)")
+    cur.execute('INSERT INTO marks VALUES(2,"Си",3)')
+    cur.execute("SELECT * FROM students")
+    cur.execute("SELECT mark FROM marks WHERE id = 2 AND subject LIKE 'Си'")  #маша оцена по физре
+    cur.execute("SELECT name, subject, mark FROM marks JOIN students on students.rowid = marks.id WHERE mark>3 AND subject LIKE 'Си'")  #оцена больше 3 и предмет си
+    #первый запрос можно вложить во второй
+    cur.execute("SELECT name, subject, mark FROM marks JOIN students on students.rowid = marks.id WHERE mark>(SELECT mark FROM marks WHERE id = 2 AND subject LIKE 'Си') AND subject LIKE 'Си'")
+    result = cur.fetchall()
+    for el in result:
+        print(el)

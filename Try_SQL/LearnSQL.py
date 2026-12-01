@@ -95,26 +95,67 @@ import pandas as pd
 
 # Вложенные запросы
 
-with sq.connect("saper.db") as con:
-    cur = con.cursor()    
-    cur.execute("CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY,name TEXT,sex INTEGER, old INTEGER)")
+# with sq.connect("saper.db") as con:
+#     cur = con.cursor()    
+#     cur.execute("CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY,name TEXT,sex INTEGER, old INTEGER)")
 #    cur.execute("INSERT INTO students VALUES(1,'Коля',1,17)")
 #    cur.execute("INSERT INTO students VALUES(2,'Маша',2,18)")
  #   cur.execute("INSERT INTO students VALUES(3,'Вася',1,19)")
   #  cur.execute("INSERT INTO students VALUES(4,'Даша',2,17)")
-    cur.execute("CREATE TABLE IF NOT EXISTS marks(id INTEGER , subject TEXT, mark INTEGER)")
+    # cur.execute("CREATE TABLE IF NOT EXISTS marks(id INTEGER , subject TEXT, mark INTEGER)")
    # cur.execute("INSERT INTO marks VALUES(1,'Си',4)")
     #cur.execute("INSERT INTO marks VALUES(1,'Физика',3)")
     #cur.execute("INSERT INTO marks VALUES(2,'Физра',4)")
     #cur.execute("INSERT INTO marks VALUES(2,'Химия',5)")
     #cur.execute("INSERT INTO marks VALUES(3,'Си',2)")
     #cur.execute("INSERT INTO marks VALUES(3,'Вышка',5)")
-    cur.execute('INSERT INTO marks VALUES(2,"Си",3)')
-    cur.execute("SELECT * FROM students")
-    cur.execute("SELECT mark FROM marks WHERE id = 2 AND subject LIKE 'Си'")  #маша оцена по физре
-    cur.execute("SELECT name, subject, mark FROM marks JOIN students on students.rowid = marks.id WHERE mark>3 AND subject LIKE 'Си'")  #оцена больше 3 и предмет си
-    #первый запрос можно вложить во второй
-    cur.execute("SELECT name, subject, mark FROM marks JOIN students on students.rowid = marks.id WHERE mark>(SELECT mark FROM marks WHERE id = 2 AND subject LIKE 'Си') AND subject LIKE 'Си'")
+    # cur.execute('INSERT INTO marks VALUES(2,"Си",3)')
+    # cur.execute("SELECT * FROM students")
+    # cur.execute("SELECT mark FROM marks WHERE id = 2 AND subject LIKE 'Си'")  #маша оцена по физре
+    # cur.execute("SELECT name, subject, mark FROM marks JOIN students on students.rowid = marks.id WHERE mark>3 AND subject LIKE 'Си'")  #оцена больше 3 и предмет си
+    # #первый запрос можно вложить во второй
+    # cur.execute("SELECT name, subject, mark FROM marks JOIN students on students.rowid = marks.id WHERE mark>(SELECT mark FROM marks WHERE id = 2 AND subject LIKE 'Си') AND subject LIKE 'Си'")        # если во вложенном получится таблица с несколькими результатами, то будет браться именно первый результат
+    # result = cur.fetchall()
+    # for el in result:
+    #     print(el)
+
+
+# Методы пакета sqlite3
+
+cars = [
+    ('Audi',52642),
+    ('Bentley',350000),
+    ('Mersedes',100000),
+    ('BMW',100001),
+]
+
+with sq.connect("saped.db") as con:
+    cur = con.cursor()
+    cur.execute("CREATE TABLE IF NOT EXISTS cars(cars_id INTEGER PRIMARY KEY AUTOINCREMENT,model TEXT,price INTEGER)")
+    for car in cars:
+        cur.execute("INSERT INTO cars VALUES(NULL,?,?)",car)    #но лучше executemany() - тогда цикл не пригодится 
+    # cur.execute("UPDATE cars SET price = :Price WHERE model LIKE 'A%'",{"Price":0}) # двоеточие ставится перед именованным параметром (в нашей ситуации все машины начинающиеся с буквы А будут стоить 0)
+    # cur.executescript() - можно указать несколько запросов через ';' но нельзя использовать вложенные запросы
+    cur.execute("SELECT * FROM cars")
     result = cur.fetchall()
     for el in result:
         print(el)
+    cur.execute('DROP TABLE cars')
+    
+
+# Как реализовать максимально безопасный запрос
+# try:
+#     con = sq.connect("...")
+#     cur = con.cursor()
+#     ...
+#     ...
+#     con.commit()
+# except:
+#     sq.Error as e:
+#     if con: con.rollback()        - откатывает состояние базы данных (в запросах нужно прописывать BEGIN;)
+#     print("Ошибка выполнения запроса")
+# finally:
+#     if con:
+#         con.close()
+
+# lastrowid:  -  можно прописать после INSERT запроса и таким образом получить получить id последней строчки

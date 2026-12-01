@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        ID персонажа: {{character.id}}
+        Имя персонажа: {{character.name}}
+        Пол: {{character.gender}}
+        Рост: {{character.height}}
+        Вес: {{character.mass}}
+        Цвет кожи: {{character.skin_color}}
+        Цвет глаз: {{character.eye_color}}
+        Цвет волос: {{character.skin_color}}
+        Год рождения: {{character.birth_year}}
+        <img src = "{% static 'pictures/' %}{{character.id}}.jpg">
+    </head>
+    <
+</html

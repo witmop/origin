@@ -200,25 +200,27 @@
     <ul>
         {% for character in characters|slice:":12" %}
             <li>
-                <div class="name-row">{{ character.name }}</div>
+                <a href = "{% url 'character_info' character.id   %}">
+                    <div class="name-row">{{ character.name }}</div>
 
-                <div class="row">
-                    <span class="label">ID</span>
-                    <span class="value">{{ character.id }}</span>
-                </div>
-                <div class="row">
-                    <span class="label">Пол</span>
-                    <span class="value">{{ character.gender }}</span>
-                </div>
-                <div class="row">
-                    <span class="label">Рост</span>
-                    <span class="value">{{ character.height }} см</span>
-                </div>
-                <div class="row">
-                    <span class="label">Масса</span>
-                    <span class="value">{{ character.mass }} кг</span>
-                </div>
-
+                    <div class="row">
+                        <span class="label">ID</span>
+                        <span class="value">{{ character.id }}</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">Пол</span>
+                        <span class="value">{{ character.gender }}</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">Рост</span>
+                        <span class="value">{{ character.height }} см</span>
+                  
+                    </div>
+                    <div class="row">
+                        <span class="label">Вес</span>
+                        <span class="value">{{ character.mass }} кг</span>
+                    </div>
+                </a>
                 <div class="photo-block">
                     <span class="label">Фото</span>
                     <img class="photo"

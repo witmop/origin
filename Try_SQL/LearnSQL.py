@@ -129,18 +129,18 @@ cars = [
     ('BMW',100001),
 ]
 
-with sq.connect("saped.db") as con:
-    cur = con.cursor()
-    cur.execute("CREATE TABLE IF NOT EXISTS cars(cars_id INTEGER PRIMARY KEY AUTOINCREMENT,model TEXT,price INTEGER)")
-    for car in cars:
-        cur.execute("INSERT INTO cars VALUES(NULL,?,?)",car)    #но лучше executemany() - тогда цикл не пригодится 
+# with sq.connect("saper.db") as con:
+#     cur = con.cursor()
+#     cur.execute("CREATE TABLE IF NOT EXISTS cars(cars_id INTEGER PRIMARY KEY AUTOINCREMENT,model TEXT,price INTEGER)")
+#     for car in cars:
+#         cur.execute("INSERT INTO cars VALUES(NULL,?,?)",car)    #но лучше executemany() - тогда цикл не пригодится 
     # cur.execute("UPDATE cars SET price = :Price WHERE model LIKE 'A%'",{"Price":0}) # двоеточие ставится перед именованным параметром (в нашей ситуации все машины начинающиеся с буквы А будут стоить 0)
     # cur.executescript() - можно указать несколько запросов через ';' но нельзя использовать вложенные запросы
-    cur.execute("SELECT * FROM cars")
-    result = cur.fetchall()
-    for el in result:
-        print(el)
-    cur.execute('DROP TABLE cars')
+    # cur.execute("SELECT * FROM cars")
+    # result = cur.fetchall()
+    # for el in result:
+    #     print(el)
+    # cur.execute('DROP TABLE cars')
     
 
 # Как реализовать максимально безопасный запрос
@@ -159,3 +159,9 @@ with sq.connect("saped.db") as con:
 #         con.close()
 
 # lastrowid:  -  можно прописать после INSERT запроса и таким образом получить получить id последней строчки
+
+with sq.connect("saped.db") as con:
+    cur = con.cursor()
+    cur.execute("SELECT model,price FROM cars")
+    rows = cur.fetchall()
+    print(rows)

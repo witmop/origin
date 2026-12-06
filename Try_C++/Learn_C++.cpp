@@ -160,7 +160,7 @@ using namespace std;
 // int main(){
 //     print("some");
 //     add(5,10);
-//     add(11,11,11);
+    // add(11,11,11);   
 //     return 0;
 // }
 
@@ -331,19 +331,29 @@ private:
     int year;
     string type;
 public:
+    Building(int y, string t){      // как __init__ в питоне
+        set_data(y,t);
+    }
+    Building(){
+        cout<<"Пустые данные"<<endl;
+    }
     void set_data(int y,string t){
         year = y;
         type = t;
     }
     void  get_info(){
         cout<< "Type: "<<type<<" Year: "<<year<<endl;
+    } 
+    ~Building (){       // деструктор (вызывается во время удаления объекта)
+        cout<<"Удаление объекта"<<endl;
     }
 
 };
 
 int main(){
-    Building school;
-    school.set_data(2000,"Школа");
+    Building school(2000,"Колледж");
+    // school.set_data(2000,"Школа");
+    // school.get_info();
     school.get_info();
     return 0;
 }

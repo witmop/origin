@@ -326,34 +326,71 @@ using namespace std;
 
 // ООП
 
-class Building{
-private:
-    int year;
-    string type;
-public:
-    Building(int y, string t){      // как __init__ в питоне
-        set_data(y,t);
-    }
-    Building(){
-        cout<<"Пустые данные"<<endl;
-    }
-    void set_data(int y,string t){
-        year = y;
-        type = t;
-    }
-    void  get_info(){
-        cout<< "Type: "<<type<<" Year: "<<year<<endl;
-    } 
-    ~Building (){       // деструктор (вызывается во время удаления объекта)
-        cout<<"Удаление объекта"<<endl;
-    }
+// class Building{
+// private:
+//     int year;
+//     string type;
+// public:
+//     Building(int y, string t){      // как __init__ в питоне
+//         set_data(y,t);
+//     }
+//     Building(){
+//         cout<<"Пустые данные"<<endl;
+//     }
+//     void set_data(int y,string t){
+//         year = y;
+//         type = t;
+//     }
+//     void  get_info(){
+//         cout<< "Type: "<<type<<" Year: "<<year<<endl;
+//     } 
+//     ~Building (){       // деструктор (вызывается во время удаления объекта)
+//         cout<<"Удаление объекта"<<endl;
+//     }
 
+// };
+
+// int main(){
+//     Building school(2000,"Колледж");
+//     // school.set_data(2000,"Школа");
+//     // school.get_info();
+//     school.get_info();
+//     return 0;
+// }
+
+
+// Дружественные функции
+
+class Car; // протоип класса Car нужен для того чтобы в Person в прототипе функции не было ошибки(так как там прописан Car, а программа  до Car ещё не дошла)
+class Person {
+private:
+    int age;
+    string name;
+public:
+    Person (int age,string name){
+        this -> age = age;
+        this -> name = name;
+    }
+    friend void info_car(Car &car, Person &person); //прототип функции
 };
 
+class Car {
+private:
+    string name;
+public:
+    Car(string name){
+        this -> name = name;
+    }
+    friend void info_car(Car &car, Person &person); 
+};
+
+void info_car(Car &car,Person &person ){
+    cout<<"Человек с именем: "<<person.name<<" имеет машину"<< car.name<<endl;
+}
+
 int main(){
-    Building school(2000,"Колледж");
-    // school.set_data(2000,"Школа");
-    // school.get_info();
-    school.get_info();
+    Car bmw("BMW");
+    Person jhon(22,"Jhon");
+    info_car(bmw,jhon);
     return 0;
 }

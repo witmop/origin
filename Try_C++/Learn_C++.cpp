@@ -361,36 +361,72 @@ using namespace std;
 
 // Дружественные функции
 
-class Car; // протоип класса Car нужен для того чтобы в Person в прототипе функции не было ошибки(так как там прописан Car, а программа  до Car ещё не дошла)
-class Person {
+// class Car; // протоип класса Car нужен для того чтобы в Person в прототипе функции не было ошибки(так как там прописан Car, а программа  до Car ещё не дошла)
+// class Person {
+// private:
+//     int age;
+//     string name;
+// public:
+//     Person (int age,string name){
+//         this -> age = age;
+//         this -> name = name;
+//     }
+//     friend void info_car(Car &car, Person &person); //прототип функции
+// };
+
+// class Car {
+// private:
+//     string name;
+// public:
+//     Car(string name){
+//         this -> name = name;
+//     }
+//     friend void info_car(Car &car, Person &person); 
+// };
+
+// void info_car(Car &car,Person &person ){
+//     cout<<"Человек с именем: "<<person.name<<" имеет машину "<< car.name<<endl;
+// }
+
+// int main(){
+//     Car bmw("BMW");
+//     Person jhon(22,"Jhon");
+//     info_car(bmw,jhon);
+//     return 0;
+// }
+
+
+// Дружественные классы
+
+class Person;
+class Dog{
 private:
-    int age;
-    string name;
+    int health = 100;
 public:
-    Person (int age,string name){
-        this -> age = age;
-        this -> name = name;
-    }
-    friend void info_car(Car &car, Person &person); //прототип функции
+    friend class Person;
 };
 
-class Car {
-private:
-    string name;
+class Person{
 public:
-    Car(string name){
-        this -> name = name;
+    void Damage(Dog& dog){
+        dog.health -= 20;
+        cout<<"Health of animal: "<<dog.health<<endl;
     }
-    friend void info_car(Car &car, Person &person); 
+    void Health(Dog& dog){
+        dog.health+=10;
+        cout<<"Health of animal: "<<dog.health<<endl;
+    }
+    void Kill(Dog& dog){
+        dog.health = 0;
+        cout<< "Такая фигня собчка:("<<endl;
+    }
 };
-
-void info_car(Car &car,Person &person ){
-    cout<<"Человек с именем: "<<person.name<<" имеет машину"<< car.name<<endl;
-}
 
 int main(){
-    Car bmw("BMW");
-    Person jhon(22,"Jhon");
-    info_car(bmw,jhon);
+    Dog skuby;
+    Person alex;
+    alex.Damage(skuby);
+    alex.Health(skuby);
+
     return 0;
 }

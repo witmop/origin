@@ -398,35 +398,71 @@ using namespace std;
 
 // Дружественные классы
 
-class Person;
-class Dog{
+// class Person;
+// class Dog{
+// private:
+//     int health = 100;
+// public:
+//     friend class Person;
+// };
+
+// class Person{
+// public:
+//     void Damage(Dog& dog){
+//         dog.health -= 20;
+//         cout<<"Health of animal: "<<dog.health<<endl;
+//     }
+//     void Health(Dog& dog){
+//         dog.health+=10;
+//         cout<<"Health of animal: "<<dog.health<<endl;
+//     }
+//     void Kill(Dog& dog){
+//         dog.health = 0;
+//         cout<< "Такая фигня собчка:("<<endl;
+//     }
+// };
+
+// int main(){
+//     Dog skuby;
+//     Person alex;
+//     alex.Damage(skuby);
+//     alex.Health(skuby);
+
+//     return 0;
+// }
+
+
+//Наследование
+
+class PC {
 private:
-    int health = 100;
+    int diagonal;
+    string os;
 public:
-    friend class Person;
+    PC(int diagonal, string os){
+        this -> diagonal = diagonal;
+        this -> os = os;
+    } 
+    void get_info(){
+        cout<<"Операционная система: "<<os<<endl;
+    }
 };
 
-class Person{
+class Laptop: public PC {
+private:
+    float weight;
 public:
-    void Damage(Dog& dog){
-        dog.health -= 20;
-        cout<<"Health of animal: "<<dog.health<<endl;
+    Laptop(int diagonal, string os, float weight): PC(diagonal,os){     //обращаемся к конструктору род. класса
+        this -> weight = weight;
     }
-    void Health(Dog& dog){
-        dog.health+=10;
-        cout<<"Health of animal: "<<dog.health<<endl;
-    }
-    void Kill(Dog& dog){
-        dog.health = 0;
-        cout<< "Такая фигня собчка:("<<endl;
+    void get_info() {
+        PC::get_info();     //вызываем метод из класса родителя
+        cout<<"Вес: "<<weight<<endl;
     }
 };
 
 int main(){
-    Dog skuby;
-    Person alex;
-    alex.Damage(skuby);
-    alex.Health(skuby);
-
+    Laptop lap1(14,"Macos",1.3);
+    lap1.get_info();
     return 0;
 }
